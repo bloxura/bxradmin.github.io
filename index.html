@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111318">
+  <title>BXR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">B</div>
+      <h1>BXR <span>Admin</span></h1>
+      <p class="muted">Sign in with your Bloxura account.</p>
+
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Your Bloxura username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+
+        <button type="submit" class="primary-btn">Sign in</button>
+        <p id="login-error" class="error-message"></p>
+      </form>
+
+      <div class="login-footer">Bloxura Administration</div>
+    </div>
+  </div>
+
+  <div id="dashboard" class="dashboard hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">B</div>
+        <div>
+          <strong>BXR Admin</strong>
+          <small>CONTROL PANEL</small>
+        </div>
+      </div>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-page="overview">
+          <span>◫</span> Overview
+        </button>
+        <button class="nav-item" data-page="users">
+          <span>♙</span> Users
+        </button>
+        <button class="nav-item" data-page="roles">
+          <span>♜</span> Roles & Access
+        </button>
+        <button class="nav-item" data-page="audit">
+          <span>≡</span> Audit Log
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-status">
+          <span class="status-dot"></span>
+          <span>Connected</span>
+        </div>
+        <button id="logout-btn" class="logout-btn">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="breadcrumb">Bloxura / <span id="breadcrumb-page">Overview</span></div>
+          <h2 id="page-title">Overview</h2>
+        </div>
+
+        <div class="topbar-user">
+          <div class="avatar" id="user-avatar">?</div>
+          <div>
+            <strong id="admin-name">Admin</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+      </header>
+
+      <section id="page-overview" class="page">
+        <div class="welcome-panel">
+          <div>
+            <span class="eyebrow">BXR CONTROL CENTER</span>
+            <h1>Welcome back.</h1>
+            <p>Manage your Bloxura platform from one place.</p>
+          </div>
+          <div class="welcome-symbol">B</div>
+        </div>
+
+        <div class="section-heading">
+          <h3>Platform overview</h3>
+          <span class="muted">Live data</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total users</span>
+            <strong id="stat-users">—</strong>
+            <small>Registered accounts</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Administrators</span>
+            <strong id="stat-admins">—</strong>
+            <small>Users with admin access</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Your access</span>
+            <strong class="access-value">Verified</strong>
+            <small>Server-side permission check</small>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h3>Quick actions</h3>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-card" data-go="users">
+            <span>♙</span>
+            <strong>Manage users</strong>
+            <small>View registered accounts</small>
+          </button>
+          <button class="quick-card" data-go="roles">
+            <span>♜</span>
+            <strong>Manage access</strong>
+            <small>Review administrator roles</small>
+          </button>
+          <button class="quick-card" data-go="audit">
+            <span>≡</span>
+            <strong>View audit log</strong>
+            <small>Review administrative actions</small>
+          </button>
+        </div>
+      </section>      <section id="page-users" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <h3>Users</h3>
+            <p class="muted">Browse Bloxura accounts.</p>
+          </div>
+          <input id="user-search" class="search-input" type="search" placeholder="Search users...">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>USER</th>
+                <th>USER ID</th>
+                <th>REGISTERED</th>
+              </tr>
+            </thead>
+            <tbody id="users-table">
+              <tr><td colspan="3" class="empty-state">User data will appear here.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="page-roles" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <h3>Roles & Access</h3>
+            <p class="muted">Control who can access the administration panel.</p>
+          </div>
+        </div>
+        <div class="notice">
+          <strong>Protected area</strong>
+          <p>Role changes will only be available through server-verified permissions. Frontend-only access controls are not trusted.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>USER</th>
+                <th>ROLE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="roles-table">
+              <tr><td colspan="3" class="empty-state">Role data will appear here.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="page-audit" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <h3>Audit Log</h3>
+            <p class="muted">A record of administrative activity.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ACTION</th>
+                <th>ACTOR</th>
+                <th>DATE</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table">
+              <tr><td colspan="3" class="empty-state">No audit entries loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="main-footer">
+        <span>BXR Admin</span>
+        <span>Administration interface</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
