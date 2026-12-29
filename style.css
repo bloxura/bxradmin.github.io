@@ -744,3 +744,47 @@ tbody tr:last-child td {
     padding: 27px;
   }
 }
+.verified-badge {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  margin-left: 7px;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: #00a2ff;
+}
+
+.verified-badge svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: white;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.verification-button {
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 6px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.verification-button.give {
+  background: #087fe5;
+}
+
+.verification-button.remove {
+  background: #383e4b;
+}
+
+.verification-button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
