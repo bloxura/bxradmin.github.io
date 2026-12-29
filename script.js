@@ -6,7 +6,7 @@ const SUPABASE_URL = "https://caintdyewpyvarjtumzf.supabase.co";
 
 // Wstaw aktualny Publishable key z Supabase.
 // Nie używaj Secret ani service_role key.
-const SUPABASE_KEY = "";
+const SUPABASE_KEY = "sb_publishable_bUrir58QOO5DXggt-ZF9PQ_ikEpa943";
 
 const AUTH_DOMAIN = "@accounts.better18.invalid";
 
